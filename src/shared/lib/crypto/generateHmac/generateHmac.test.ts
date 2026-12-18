@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 
 import { generateHmac } from "./generateHmac";
 
-it.each(["Rock", "Ножницы", "Qog‘oz", "🔥"])(
+it.each(["Rock", "Scissors", "Paper", "🔥"])(
   "verifies HMAC for %s with Web Crypto",
   async (message) => {
     const key = "YWJjZA==";

@@ -1,0 +1,54 @@
+{
+  "appHeader": {
+    "logo": "TOSH · QAYCHI · QOG‘OZ",
+    "settings": "Sozlamalar",
+    "toGame": "← O‘yinga"
+  },
+  "gamePage": {
+    "title": "Yurishni tanlang"
+  },
+  "settingsPage": {
+    "title": "Yurish sozlamalari"
+  },
+  "language": "Til",
+  "Rock": "Tosh",
+  "Paper": "Qog‘oz",
+  "Scissors": "Qaychi",
+  "round": "Raund",
+  "win": "Siz yutdingiz!",
+  "lose": "Siz yutqazdingiz",
+  "draw": "Durang",
+  "user": "Sizning yurishingiz",
+  "cpu": "Kompyuter yurishi",
+  "hint": "Kompyuter tanladi. Uning yurishini ko‘rish uchun kartani tanlang.",
+  "again": "Yana o‘ynash",
+  "proof": "Kompyuter yurishining xeshi",
+  "key": "Kalit",
+  "verify": "HMACni tekshirish",
+  "verified": "Tekshirildi — HMAC mos keldi",
+  "mismatch": "HMAC mos kelmadi",
+  "error": "O‘yinni HTTPS yoki localhost orqali oching.",
+  "hidden": "Kalit yurishingizdan so‘ng ko‘rinadi.",
+  "order": "Tartibni o‘zgartirish uchun sudrang. Har bir yurish aylana bo‘yicha oldingi {{n}} ta yurishni yengadi.",
+  "move": "Yurish",
+  "Up": "Yuqoriga",
+  "Down": "Pastga",
+  "Remove": "O‘chirish",
+  "invalid": "Yurishlar soni toq va kamida 3 ta bo‘lsin. Nomlar bo‘sh yoki bir xil bo‘lmasin.",
+  "add": "Yurish qo‘shish",
+  "reset": "Tiklash",
+  "save": "Saqlash",
+  "saved": "Yurishlar saqlandi",
+  "fairPlay": {
+    "copyHash": "HMACni nusxalash",
+    "copyKey": "Kalitni nusxalash",
+    "hashCopied": "HMAC nusxalandi",
+    "keyCopied": "Kalit nusxalandi",
+    "copyError": "Nusxalash imkonsiz. Matnni belgilang va qo‘lda nusxalang.",
+    "howToVerify": "Mustaqil tekshirish usuli",
+    "saveHash": "Yurishni tanlashdan oldin HMACni saqlang.",
+    "calculator": "Raunddan keyin kalkulyatorda HMAC-SHA256 ni tanlang. Kalitni to‘liq kiriting, oxirida = belgisi bo‘lsa, uni ham kiriting. Kalit va xabar uchun UTF-8 matn formatini tanlang. Kalitni Base64 dan dekodlamang.",
+    "originalName": "Xabar sifatida yurishning quyidagi asl nomini qo‘shtirnoq va ortiqcha bo‘shliqlarsiz kiriting. Kartadagi tarjima farq qilishi mumkin.",
+    "compareHash": "O‘n oltilik formatdagi natijani yurishdan oldin saqlangan HMAC bilan solishtiring. Ular mos kelishi kerak."
+  }
+}

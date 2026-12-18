@@ -1,0 +1,54 @@
+{
+  "appHeader": {
+    "logo": "ROCK · PAPER · SCISSORS",
+    "settings": "Settings",
+    "toGame": "← To Game"
+  },
+  "gamePage": {
+    "title": "Choose Your Move"
+  },
+  "settingsPage": {
+    "title": "Move settings"
+  },
+  "language": "Language",
+  "Rock": "Rock",
+  "Paper": "Paper",
+  "Scissors": "Scissors",
+  "round": "Round",
+  "win": "You win!",
+  "lose": "You lose",
+  "draw": "Draw",
+  "user": "Your move",
+  "cpu": "Computer’s move",
+  "hint": "The computer has chosen. Pick a card to reveal its move.",
+  "again": "Play again",
+  "proof": "CPU commitment",
+  "key": "Key",
+  "verify": "Verify HMAC",
+  "verified": "Verified — HMAC matches",
+  "mismatch": "Mismatch",
+  "error": "Open via HTTPS or localhost.",
+  "hidden": "The key is revealed after you play.",
+  "order": "Drag to reorder. Each move beats the previous {{n}} in circular order.",
+  "move": "Move",
+  "Up": "Up",
+  "Down": "Down",
+  "Remove": "Remove",
+  "invalid": "Use an odd number of moves (3 or more) with unique, nonempty names.",
+  "add": "Add move",
+  "reset": "Reset",
+  "save": "Save moves",
+  "saved": "Moves saved",
+  "fairPlay": {
+    "copyHash": "Copy HMAC",
+    "copyKey": "Copy key",
+    "hashCopied": "HMAC copied",
+    "keyCopied": "Key copied",
+    "copyError": "Clipboard unavailable. Select the text and copy it manually.",
+    "howToVerify": "How to verify independently",
+    "saveHash": "Save the HMAC before choosing a move.",
+    "calculator": "After playing, select HMAC-SHA256 in a calculator. Enter the key exactly as shown, including any trailing =. Use UTF-8 text for both inputs. Do not decode the key as Base64.",
+    "originalName": "Use this exact move name as the message, without quotes or extra spaces. The displayed translation may differ.",
+    "compareHash": "Compare the hexadecimal result with the HMAC you saved before playing. They should match."
+  }
+}

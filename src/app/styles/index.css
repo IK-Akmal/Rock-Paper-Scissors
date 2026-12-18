@@ -1,0 +1,32 @@
+:root {
+  --color-base: #12132a;
+  --color-surface: #1c1e3f;
+  --color-fg: #e8e9f5;
+  --color-muted: #a5a8c8;
+  --color-cyan: #22d3ee;
+  --color-yellow: #facc15;
+  --color-win: #4ade80;
+  --color-lose: #fb7185;
+  --panel-background: rgb(18 19 42 / 70%);
+  --font-display: "Bebas Neue", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", ui-sans-serif, sans-serif;
+  line-height: 1.5;
+  color: var(--color-fg);
+  background-color: var(--color-base);
+  background-image:
+    radial-gradient(ellipse at 50% 25%, #30285f, transparent 65%),
+    radial-gradient(#ffffff13 1px, transparent 1px);
+  background-size:
+    auto,
+    22px 22px;
+}

@@ -1,0 +1,16 @@
+.heading {
+  font-family: var(--font-display);
+  font-weight: inherit;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  font-size: clamp(2.6rem, 8vw, 5.8rem);
+  margin: 16px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.heading:lang(ru) {
+  font-family: Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 6vw, 4rem);
+}

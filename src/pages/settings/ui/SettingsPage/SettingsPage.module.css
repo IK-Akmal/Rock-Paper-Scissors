@@ -1,0 +1,9 @@
+.settings {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 1.25rem;
+}
+
+.settings > :not(:last-child) {
+  margin-bottom: 1rem;
+}

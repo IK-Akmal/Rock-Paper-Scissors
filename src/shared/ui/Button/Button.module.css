@@ -1,0 +1,41 @@
+:where(.button) {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.button {
+  border-radius: 0.65rem;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  background: var(--color-cyan);
+  color: var(--color-base);
+  padding: 0.8rem 1.4rem;
+}
+
+.primary:enabled:hover {
+  background: #9af7ff;
+}
+
+.ghost {
+  padding: 0.45rem;
+  color: var(--color-cyan);
+}
+
+.ghost:enabled:hover {
+  background: rgb(255 255 255 / 7%);
+}

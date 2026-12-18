@@ -1,0 +1,20 @@
+.win {
+  color: var(--color-win);
+}
+
+.lose {
+  color: var(--color-lose);
+}
+
+.draw {
+  color: var(--color-yellow);
+}
+
+.choices {
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+.replay {
+  margin-block: 1.5rem;
+}

@@ -1,0 +1,14 @@
+.hint {
+  color: var(--color-muted);
+}
+
+.options {
+  margin-block: 2rem;
+  gap: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .options {
+    gap: 1.25rem;
+  }
+}

@@ -1,0 +1,31 @@
+.board {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 2rem 1rem 0;
+  text-align: center;
+}
+
+.round {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--color-cyan);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+}
+
+.round::before,
+.round::after {
+  content: "";
+  width: 3.5rem;
+  height: 1px;
+  background: var(--color-cyan);
+  opacity: 0.4;
+}
+
+@media (min-width: 40rem) {
+  .board {
+    padding-top: 3.5rem;
+  }
+}

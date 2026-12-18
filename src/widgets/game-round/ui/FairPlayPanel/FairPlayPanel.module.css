@@ -1,0 +1,94 @@
+.panel {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 1rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1rem;
+  background: var(--panel-background);
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.title,
+.hint,
+.value,
+.feedback {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.title,
+.row,
+.verification {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title {
+  color: var(--color-win);
+  font-weight: 700;
+}
+
+.row {
+  justify-content: space-between;
+  margin-block: 0.35rem;
+}
+
+.row button {
+  flex-shrink: 0;
+}
+
+.value,
+.key,
+.original {
+  overflow-wrap: anywhere;
+}
+
+.value,
+.original {
+  user-select: all;
+}
+
+.hint,
+.feedback,
+.guide {
+  color: var(--color-muted);
+}
+
+.feedback:not(:empty) {
+  display: block;
+  margin-block: 0.5rem;
+}
+
+.verification {
+  flex-wrap: wrap;
+}
+
+.guide {
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  padding-top: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.guide summary {
+  color: var(--color-cyan);
+  cursor: pointer;
+}
+
+.guide ol {
+  padding-left: 1.4rem;
+  margin-bottom: 0;
+}
+
+.guide li + li {
+  margin-top: 0.5rem;
+}
+
+.original {
+  display: block;
+  white-space: pre-wrap;
+  color: var(--color-fg);
+  margin-block: 0.25rem;
+}

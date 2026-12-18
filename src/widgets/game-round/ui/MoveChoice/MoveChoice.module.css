@@ -1,0 +1,28 @@
+.choice {
+  height: 100%;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 0.75rem;
+  background: var(--panel-background);
+  padding: 0.5rem;
+  color: #a4b6ce;
+}
+
+.choice[data-side="cpu"] {
+  color: #bca6bd;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+}
+
+.icon {
+  margin: 0.25rem auto;
+}
+
+.name {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--color-fg);
+}

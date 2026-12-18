@@ -1,0 +1,53 @@
+.card {
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: min(27vw, 156px);
+  gap: 0.65rem;
+  padding: clamp(0.4rem, 1.6vw, 1rem);
+  border: 1px solid #424564;
+  border-radius: 0.9rem;
+  background: #1b1d38;
+  color: #c8cbe0;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: #777e9f;
+  background: #252845;
+}
+
+.number {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+.icon {
+  width: min(52%, 58px);
+  height: auto;
+  color: var(--color-muted);
+}
+
+.name {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 1.55rem);
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.name:lang(ru) {
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.8rem, 3vw, 1.125rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}

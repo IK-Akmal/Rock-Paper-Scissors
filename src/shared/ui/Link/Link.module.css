@@ -1,0 +1,4 @@
+:where(.link) {
+  color: inherit;
+  text-decoration: none;
+}

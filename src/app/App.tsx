@@ -1,17 +1,7 @@
-import { GamePage } from "@/pages/game";
-
-import { PageContainer } from "@/shared/ui/PageContainer";
-
-import { MoveProvider } from "./model/MoveProvider";
+import { AppRouter } from "./router";
 
 function App() {
-  return (
-    <PageContainer>
-      <MoveProvider>
-        <GamePage />
-      </MoveProvider>
-    </PageContainer>
-  );
+  return <AppRouter />;
 }
 
 export default App;

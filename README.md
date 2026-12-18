@@ -1,78 +1,63 @@
-# React + TypeScript + Vite
+# Rock Paper Scissors
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[**rock-paper-scissors-omega.vercel.app**](https://rock-paper-scissors-omega.vercel.app/)
 
-Currently, two official plugins are available:
+Play against the computer without an account. Start with Rock, Paper and Scissors, or build your own set of moves. The interface is available in English, Russian and Uzbek.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How to play
 
-## React Compiler
+Choose a card to reveal the computer's move and the result. Select **Play again** to start a new round.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Open **Settings** to add, rename or remove moves. New moves get random names. Drag the rows or use the arrow buttons to change their order. Keep an odd number of moves (at least three) and give each one a unique, nonempty name. Select **Save moves**, then **To Game**.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+The list wraps around. With `n` moves, each move beats the previous `(n - 1) / 2` moves and loses to the next `(n - 1) / 2`. Matching moves draw.
 
-## Expanding the ESLint configuration
+For example, with five moves in this order, each beats two others.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Move     | Beats           |
+| -------- | --------------- |
+| Rock     | Fire, Water     |
+| Paper    | Water, Rock     |
+| Scissors | Rock, Paper     |
+| Fire     | Paper, Scissors |
+| Water    | Scissors, Fire  |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Verify a round
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Before you pick a card, the computer chooses a move, generates a fresh key and displays an HMAC-SHA256 value. After the round, select **Verify HMAC** to check the revealed move and key against that value.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+To check independently with an HMAC-SHA256 calculator, follow these steps.
 
+1. Copy the HMAC **before** choosing a card.
+2. Play a move and copy the revealed key. Use the entire key as UTF-8 text, including any trailing `=`. Do not Base64-decode it.
+3. Open **How to verify independently** and use the exact move name shown there as the UTF-8 message. It may differ from the translated card label.
+4. Compare the calculator's hexadecimal result with the HMAC from step 1.
+
+A match confirms that the revealed move and key agree with the earlier HMAC. The game runs entirely in the browser, so developer tools can expose the computer's choice before you play.
+
+## Run locally
+
+Tested with Node.js 24 and npm 11. Run these commands from the project root and open the local URL printed by Vite.
+
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Checks and builds
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command                           | Purpose                                                       |
+| --------------------------------- | ------------------------------------------------------------- |
+| `npm test`                        | Run the Vitest suite                                          |
+| `npx playwright install chromium` | Install Chromium before the first browser test run            |
+| `npm run e2e`                     | Build the app and run Playwright against a local preview      |
+| `npm run lint`                    | Check TypeScript, React and CSS with ESLint and Stylelint     |
+| `npm run lint:fsd`                | Check Feature-Sliced Design boundaries with Steiger           |
+| `npm run build`                   | Type-check the project and build production assets in `dist/` |
+| `npm run preview`                 | Serve the latest production build locally                     |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Set `E2E_BASE_URL` to run Playwright against an existing deployment. The host must serve `index.html` for direct requests to `/settings` so React Router can render the page.
 
-```
+## Tech stack
+
+React with React Compiler, TypeScript and Vite. The UI uses CSS Modules and the Bootstrap grid. React Router handles navigation, i18next provides translations, and `@noble/hashes` computes the HMAC.

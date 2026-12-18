@@ -9,8 +9,9 @@
     "lint": "eslint . && stylelint \"src/**/*.css\"",
     "preview": "vite preview",
     "test": "vitest run src",
+    "e2e": "playwright test",
     "lint:fsd": "steiger ./src",
-    "lint:fix": "eslint . --fix && stylelint \"src/**/*.css\" --fix && prettier --write src/**/*.{ts,tsx} *.config.ts"
+    "lint:fix": "eslint . --fix && stylelint \"src/**/*.css\" --fix && prettier --write src/**/*.{ts,tsx} e2e/**/*.ts *.config.ts"
   },
   "dependencies": {
     "@fontsource/bebas-neue": "^5.3.1",
@@ -30,6 +31,7 @@
     "@babel/core": "^7.29.19",
     "@eslint/js": "^10.0.1",
     "@feature-sliced/steiger-plugin": "^0.8.2",
+    "@playwright/test": "^1.66.1",
     "@rolldown/plugin-babel": "^0.3.2",
     "@types/babel__core": "^7.20.5",
     "@types/node": "^26.6.12",

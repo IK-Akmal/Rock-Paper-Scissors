@@ -33,7 +33,7 @@ To check independently with an HMAC-SHA256 calculator, follow these steps.
 3. Open **How to verify independently** and use the exact move name shown there as the UTF-8 message. It may differ from the translated card label.
 4. Compare the calculator's hexadecimal result with the HMAC from step 1.
 
-A match confirms that the revealed move and key agree with the earlier HMAC. The game runs entirely in the browser, so developer tools can expose the computer's choice before you play.
+A match confirms that the revealed move and key agree with the earlier HMAC. Round selection and verification run in the browser, so developer tools can expose the computer's choice before you play.
 
 ## Run locally
 
@@ -43,6 +43,23 @@ Tested with Node.js 24 and npm 11. Run these commands from the project root and 
 npm ci
 npm run dev
 ```
+
+## Game assistant
+
+Open the chat button in the lower right corner to ask about matchups, strategy or HMAC verification. After editing the moves, select **Save moves** before asking about the new rules.
+
+The browser sends each question and the current list of saved move names to `/api/chat`. The server derives the matchups and calls Gemini. For more than 31 moves it sends the ordered list without the full matchup table. Chat history stays in the tab until reload. Each question is independent. The app never adds the hidden move or HMAC key to the request.
+
+### Run the full app locally
+
+The Vite-only command above runs the game UI. To use the assistant, stop that server and run the app through Vercel CLI.
+
+1. Run `npm ci` if you have not installed the dependencies yet.
+2. Run `vercel login` and `vercel link` from the project root.
+3. Set `GEMINI_API_KEY` in the Vercel project's Development environment. Set it separately for any deployed environments you use. Keep it server-side.
+4. Run `vercel dev` and open the URL printed in the terminal.
+
+The assistant accepts up to 500 characters per question and 16 KiB of JSON for move names. The in-memory limit of 12 requests per minute per IP applies independently to each running function instance. The game itself has no such move list limit. Automated tests use simulated Gemini responses and need no API key.
 
 ## Checks and builds
 

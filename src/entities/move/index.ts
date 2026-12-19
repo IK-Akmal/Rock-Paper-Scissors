@@ -6,7 +6,7 @@ export { validateMoves } from "./lib/validateMoves";
 
 export { SaveMovesContext } from "./model/actions/SaveMovesContext";
 export { useSaveMoves } from "./model/actions/useSaveMoves";
-export { determineWinner } from "./model/rules/rules";
+export { determineWinner } from "../../../domain/game";
 export type { Move } from "./model/types";
 export { useLocalizedMoves } from "./model/useLocalizedMoves";
 export { MoveValueContext } from "./model/value/MoveValueContext";

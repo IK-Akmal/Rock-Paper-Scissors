@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 
-import { determineWinner } from "./rules";
+import { determineWinner } from "./determineWinner.ts";
 
 it("rock beats scissors and loses to paper", () => {
   expect(determineWinner(0, 2, 3)).toBe("win");

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
+import { normalizeName } from "../../../../domain/game";
 import { DEFAULT_MOVES } from "../config/constants";
-import { normalizeName } from "../lib/normalizeName";
 
 import type { Move } from "./types";
 

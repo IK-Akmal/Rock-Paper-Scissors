@@ -34,7 +34,9 @@ export function MoveEditor({ initialMoves, onSave }: MoveEditorProps) {
         move.id !== savedMoves[index].id ||
         move.name.trim() !== savedMoves[index].name,
     );
-  const isValid = validateMoves(draft) && validateMoves(displayMoves);
+  const isValid =
+    validateMoves(draft.map((move) => move.name)) &&
+    validateMoves(displayMoves.map((move) => move.name));
   const canSave = isValid && hasChanges;
 
   function updateDraft(moves: Move[]) {

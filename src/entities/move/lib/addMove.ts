@@ -1,9 +1,8 @@
 import { randomIndex } from "@/shared/lib/crypto";
 
+import { normalizeName } from "../../../../domain/game";
 import { MOVE_NAMES, MOVE_PREFIXES } from "../config/moveNames";
 import type { Move } from "../model/types";
-
-import { normalizeName } from "./normalizeName";
 
 function generateMoveName(moves: Move[]) {
   const taken = new Set(moves.map((move) => normalizeName(move.name)));

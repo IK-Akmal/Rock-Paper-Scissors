@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/settings",
       "destination": "/index.html"
     }
   ]

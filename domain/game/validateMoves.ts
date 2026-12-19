@@ -1,4 +1,4 @@
-import { normalizeName } from "./normalizeName.ts";
+import { normalizeName } from "./normalizeName.js";
 
 export const MIN_MOVES = 3;
 

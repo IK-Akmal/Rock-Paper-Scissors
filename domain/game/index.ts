@@ -1,3 +1,3 @@
-export { determineWinner } from "./determineWinner.ts";
-export { normalizeName } from "./normalizeName.ts";
-export { MIN_MOVES, validateMoves } from "./validateMoves.ts";
+export { determineWinner } from "./determineWinner.js";
+export { normalizeName } from "./normalizeName.js";
+export { MIN_MOVES, validateMoves } from "./validateMoves.js";

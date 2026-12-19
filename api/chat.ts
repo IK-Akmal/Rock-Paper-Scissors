@@ -1,11 +1,11 @@
 import { GoogleGenAI } from "@google/genai";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
-import { validateMoves } from "../domain/game/index.ts";
+import { validateMoves } from "../domain/game/index.js";
 
-import { buildGameRules } from "./_buildGameRules.ts";
-import { retryAfterSeconds } from "./_chatLimit.ts";
-import { SYSTEM_INSTRUCTION } from "./_systemInstruction.ts";
+import { buildGameRules } from "./_buildGameRules.js";
+import { retryAfterSeconds } from "./_chatLimit.js";
+import { SYSTEM_INSTRUCTION } from "./_systemInstruction.js";
 
 export default async function chat(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");

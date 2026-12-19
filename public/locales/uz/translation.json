@@ -50,5 +50,24 @@
     "calculator": "Raunddan keyin kalkulyatorda HMAC-SHA256 ni tanlang. Kalitni to‘liq kiriting, oxirida = belgisi bo‘lsa, uni ham kiriting. Kalit va xabar uchun UTF-8 matn formatini tanlang. Kalitni Base64 dan dekodlamang.",
     "originalName": "Xabar sifatida yurishning quyidagi asl nomini qo‘shtirnoq va ortiqcha bo‘shliqlarsiz kiriting. Kartadagi tarjima farq qilishi mumkin.",
     "compareHash": "O‘n oltilik formatdagi natijani yurishdan oldin saqlangan HMAC bilan solishtiring. Ular mos kelishi kerak."
+  },
+  "chat": {
+    "title": "O‘yin yordamchisi",
+    "open": "O‘yin yordamchisini ochish",
+    "close": "Chatni yopish",
+    "intro": "Qoidalar, strategiya yoki saqlangan yurishlar haqida so‘rang.",
+    "beats": "Qaysi yurish «{{move}}»ni yengadi?",
+    "strategy": "Eng yaxshi strategiya qanday?",
+    "verify": "Raund adolatli o‘tganini qanday tekshiraman?",
+    "privacy": "Savol va saqlangan yurish nomlari Gemini’ga yuboriladi. Shaxsiy ma’lumotlarni yozmang.",
+    "placeholder": "Savol bering",
+    "send": "Savolni yuborish",
+    "thinking": "O‘ylayapman…",
+    "retry": "Qayta urinish",
+    "error": "Javob olinmadi. Qayta urinib ko‘ring.",
+    "busy": "Savollar juda ko‘p. Bir daqiqadan keyin urinib ko‘ring.",
+    "large": "Yurishlar ro‘yxati chat uchun juda uzun.",
+    "user": "Siz",
+    "assistant": "Yordamchi"
   }
 }

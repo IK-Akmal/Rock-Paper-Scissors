@@ -1,0 +1,40 @@
+.message {
+  align-self: flex-start;
+  max-width: 92%;
+  padding: 0.75rem 0.9rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: var(--color-surface);
+}
+
+.message strong {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.message[data-role="user"] {
+  align-self: flex-end;
+  background: #19394d;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+}
+
+.message[data-role="user"] strong {
+  color: var(--color-cyan);
+}
+
+.failure {
+  color: var(--color-yellow);
+}
+
+.retry {
+  display: block;
+  padding: 0.5rem 0;
+  border: 0;
+  font: inherit;
+  color: var(--color-cyan);
+  background: transparent;
+  cursor: pointer;
+}

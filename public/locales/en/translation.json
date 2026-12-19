@@ -50,5 +50,24 @@
     "calculator": "After playing, select HMAC-SHA256 in a calculator. Enter the key exactly as shown, including any trailing =. Use UTF-8 text for both inputs. Do not decode the key as Base64.",
     "originalName": "Use this exact move name as the message, without quotes or extra spaces. The displayed translation may differ.",
     "compareHash": "Compare the hexadecimal result with the HMAC you saved before playing. They should match."
+  },
+  "chat": {
+    "title": "Game assistant",
+    "open": "Open game assistant",
+    "close": "Close chat",
+    "intro": "Ask about the rules, strategy or your saved moves.",
+    "beats": "What beats {{move}}?",
+    "strategy": "What’s the best strategy?",
+    "verify": "How can I verify a round?",
+    "privacy": "Your question and saved move names go to Gemini. Keep personal details out of chat.",
+    "placeholder": "Ask a question",
+    "send": "Send question",
+    "thinking": "Thinking…",
+    "retry": "Try again",
+    "error": "Couldn’t get an answer. Try again.",
+    "busy": "Too many questions. Try again in a minute.",
+    "large": "The move list is too long for chat.",
+    "user": "You",
+    "assistant": "Assistant"
   }
 }

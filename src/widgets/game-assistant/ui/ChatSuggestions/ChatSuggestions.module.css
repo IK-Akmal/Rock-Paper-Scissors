@@ -1,0 +1,37 @@
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.intro {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid #354364;
+  border-radius: 0.8rem;
+  background: #191d37;
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  color: var(--color-fg);
+  font: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.prompt:hover,
+.prompt:focus-visible {
+  border-color: var(--color-cyan);
+  background: #202845;
+}
+
+.prompt svg {
+  flex-shrink: 0;
+  color: var(--color-cyan);
+}

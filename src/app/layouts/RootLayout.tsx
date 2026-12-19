@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 
 import { AppHeader } from "@/widgets/app-header";
+import { GameAssistant } from "@/widgets/game-assistant";
 
 import { PageContainer } from "@/shared/ui/PageContainer";
 
@@ -13,6 +14,7 @@ export function RootLayout() {
       <main>
         <MoveProvider>
           <Outlet />
+          <GameAssistant />
         </MoveProvider>
       </main>
     </PageContainer>

@@ -16,6 +16,7 @@
   "dependencies": {
     "@fontsource/bebas-neue": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.1",
+    "@google/genai": "^3.12.0",
     "@noble/hashes": "^2.5.1",
     "bootstrap": "^5.3.9",
     "classnames": "^2.5.1",
@@ -37,6 +38,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vercel/node": "^42.0.0",
     "@vitejs/devtools": "^0.9.2",
     "@vitejs/devtools-rolldown": "^0.9.2",
     "@vitejs/devtools-vite": "^0.9.2",

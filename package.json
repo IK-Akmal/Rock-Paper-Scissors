@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint . && stylelint \"src/**/*.css\"",
     "preview": "vite preview",
-    "test": "vitest run src domain",
+    "test": "vitest run src domain api",
     "e2e": "playwright test",
     "lint:fsd": "steiger ./src",
     "lint:fix": "eslint . --fix && stylelint \"src/**/*.css\" --fix && prettier --write src/**/*.{ts,tsx} e2e/**/*.ts *.config.ts"

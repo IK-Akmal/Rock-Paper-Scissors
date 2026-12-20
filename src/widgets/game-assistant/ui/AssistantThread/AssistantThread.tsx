@@ -23,8 +23,9 @@ import styles from "./AssistantThread.module.css";
 
 export default function AssistantThread() {
   const { t } = useTranslation();
+
   const moves = useMoves();
-  const names = useLocalizedMoves(moves).map((move) => move.name);
+  const names = useLocalizedMoves(moves);
   const runtime = useChatConnection(names);
   const prompts = useMemo(
     () =>

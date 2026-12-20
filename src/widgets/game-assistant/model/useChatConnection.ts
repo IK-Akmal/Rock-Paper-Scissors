@@ -1,8 +1,10 @@
 import { type ChatModelAdapter, useLocalRuntime } from "@assistant-ui/react";
 
+import type { Move } from "@/entities/move";
+
 import { ChatError, sendMessage } from "../api/sendMessage";
 
-export function useChatConnection(moves: string[]) {
+export function useChatConnection(moves: Move[]) {
   const adapter: ChatModelAdapter = {
     async run({ messages, abortSignal }) {
       const question = messages
@@ -16,8 +18,13 @@ export function useChatConnection(moves: string[]) {
         };
       }
 
+      const movesName = moves.map((move) => move.name);
+
       try {
-        const { answer } = await sendMessage({ question, moves }, abortSignal);
+        const { answer } = await sendMessage(
+          { question, moves: movesName },
+          abortSignal,
+        );
         return { content: [{ type: "text", text: answer }] };
       } catch (cause) {
         const status = cause instanceof ChatError ? cause.status : undefined;

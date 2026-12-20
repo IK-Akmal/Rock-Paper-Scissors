@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { useTranslation } from "react-i18next";
 
 import { normalizeName } from "../../../../domain/game";
@@ -13,18 +15,19 @@ function isDefaultMove(move: Move) {
 
 export function useLocalizedMoves(moves: Move[]) {
   const { t } = useTranslation();
-  const reservedNames = new Set(
-    moves
-      .filter((move) => !isDefaultMove(move))
-      .map((move) => normalizeName(move.name)),
-  );
 
-  return moves.map((move) => {
-    if (!isDefaultMove(move)) return move;
+  return useMemo(() => {
+    return moves.map((move) => {
+      if (!isDefaultMove(move)) return move;
 
-    const name = t(move.id);
-    if (reservedNames.has(normalizeName(name))) return move;
+      const name = t(move.id);
+      if (name === move.name) return move;
 
-    return { ...move, name };
-  });
+      const translated = normalizeName(name);
+      const taken = moves.some(
+        (other) => normalizeName(other.name) === translated,
+      );
+      return taken ? move : { ...move, name };
+    });
+  }, [moves, t]);
 }

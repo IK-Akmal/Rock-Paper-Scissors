@@ -47,6 +47,18 @@ test.describe("Language switching and move names", () => {
     await expect(page.getByRole("button", { name: "Osiris" })).toBeVisible();
   });
 
+  test("generated names stay unchanged when switching languages", async ({
+    page,
+  }) => {
+    await page.goto("/settings");
+    await page.getByRole("button", { name: en.add }).click();
+    const generated = await page.getByLabel(`${en.move} 4`).inputValue();
+
+    await page.getByRole("button", { name: "RU" }).click();
+    await expect(page.getByLabel(`${ru.move} 1`)).toHaveValue(ru.Rock);
+    await expect(page.getByLabel(`${ru.move} 4`)).toHaveValue(generated);
+  });
+
   test("mobile language buttons", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 680 });
     await page.goto("/");

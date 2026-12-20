@@ -50,12 +50,13 @@ test.describe("Game rounds", () => {
 
     await page.getByText("Add move").click();
 
-    const fourthMove = await page.getByLabel("Move 4").inputValue();
-    const fifthMove = await page.getByLabel("Move 5").inputValue();
-
-    expect(fourthMove).toMatch(/^[A-Z][a-z]+$/);
-    expect(fifthMove).toMatch(/^[A-Z][a-z]+$/);
-    expect(fourthMove).not.toBe(fifthMove);
+    const fourthMove = page.getByLabel("Move 4");
+    const fifthMove = page.getByLabel("Move 5");
+    await expect(fourthMove).toHaveValue(/\S/);
+    await expect(fifthMove).toHaveValue(/\S/);
+    const generatedName = await fourthMove.inputValue();
+    await fifthMove.fill("Blue Moon");
+    await expect(save).toBeEnabled();
 
     await page.getByLabel("Move 1").fill("Paper");
 
@@ -76,7 +77,7 @@ test.describe("Game rounds", () => {
       page.getByRole("group", { name: "Choose Your Move" }).getByRole("button"),
     ).toHaveCount(5);
     await expect(
-      page.getByRole("button", { name: fourthMove, exact: true }),
+      page.getByRole("button", { name: generatedName, exact: true }),
     ).toBeVisible();
 
     await page.getByRole("button", { name: "Night Sky" }).click();

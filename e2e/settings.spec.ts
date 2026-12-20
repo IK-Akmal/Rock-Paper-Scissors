@@ -23,7 +23,7 @@ test.describe("Move settings", () => {
 
     await page.getByText("Add move").click();
     await page.getByText("Add move").click();
-    await removeButtons.first().click();
+    await removeButtons.last().click();
 
     await expect(save).toBeDisabled();
 

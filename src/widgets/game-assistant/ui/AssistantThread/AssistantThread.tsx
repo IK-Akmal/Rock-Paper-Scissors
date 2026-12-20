@@ -30,7 +30,7 @@ export default function AssistantThread() {
   const prompts = useMemo(
     () =>
       [
-        t("chat.beats", { move: names[0] }),
+        t("chat.beats", { move: names[0].name }),
         t("chat.strategy"),
         t("chat.verify"),
       ].filter((prompt) => prompt.length <= MAX_QUESTION_LENGTH),

@@ -1,19 +1,13 @@
 import { type PropsWithChildren, useState } from "react";
 
-import {
-  DEFAULT_MOVES,
-  MoveValueContext,
-  SaveMovesContext,
-} from "@/entities/move";
+import { DEFAULT_MOVES, MoveContext } from "@/entities/move";
 
 export function MoveProvider({ children }: PropsWithChildren) {
   const [moves, saveMoves] = useState(DEFAULT_MOVES);
 
   return (
-    <SaveMovesContext.Provider value={saveMoves}>
-      <MoveValueContext.Provider value={moves}>
-        {children}
-      </MoveValueContext.Provider>
-    </SaveMovesContext.Provider>
+    <MoveContext.Provider value={{ moves, saveMoves }}>
+      {children}
+    </MoveContext.Provider>
   );
 }

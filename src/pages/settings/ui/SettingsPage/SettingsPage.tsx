@@ -2,15 +2,14 @@ import { useTranslation } from "react-i18next";
 
 import { MoveEditor } from "@/widgets/move-editor";
 
-import { useMoves, useSaveMoves } from "@/entities/move";
+import { useMoves } from "@/entities/move";
 
 import { Heading } from "@/shared/ui/Heading";
 
 import styles from "./SettingsPage.module.css";
 
 export function SettingsPage() {
-  const moves = useMoves();
-  const saveMoves = useSaveMoves();
+  const { moves, saveMoves } = useMoves();
   const { t } = useTranslation();
 
   return (

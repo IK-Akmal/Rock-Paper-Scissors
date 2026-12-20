@@ -8,6 +8,11 @@ import { buildGameRules } from "./_buildGameRules.js";
 import { retryAfterSeconds } from "./_chatLimit.js";
 import { SYSTEM_INSTRUCTION } from "./_systemInstruction.js";
 
+const MAX_MOVES_BYTES = 16 * 1024;
+const MAX_MOVES_FOR_RULES = 31;
+const REQUEST_TIMEOUT_MS = 20_000;
+const MAX_OUTPUT_TOKENS = 768;
+
 export default async function chat(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
@@ -24,7 +29,7 @@ export default async function chat(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: "Invalid question" });
   }
 
-  if (Buffer.byteLength(JSON.stringify(moves ?? null)) > 16_384) {
+  if (Buffer.byteLength(JSON.stringify(moves ?? null)) > MAX_MOVES_BYTES) {
     return res.status(413).json({ error: "Move list too large for chat" });
   }
 
@@ -47,9 +52,13 @@ export default async function chat(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 20000 } });
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: { timeout: REQUEST_TIMEOUT_MS },
+    });
     const names = moves.map((name) => name.trim());
-    const rules = names.length <= 31 ? buildGameRules(names) : undefined;
+    const rules =
+      names.length <= MAX_MOVES_FOR_RULES ? buildGameRules(names) : undefined;
     const response = await ai.models.generateContent({
       model: "gemini-3.1-flash-lite",
       contents: JSON.stringify({
@@ -59,7 +68,7 @@ export default async function chat(req: VercelRequest, res: VercelResponse) {
       }),
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
-        maxOutputTokens: 768,
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
       },
     });
 

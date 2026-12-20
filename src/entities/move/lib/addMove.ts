@@ -1,4 +1,4 @@
-import { randomIndex } from "@/shared/lib/crypto";
+import { browserCrypto, integer } from "random-js";
 
 import { normalizeName } from "../../../../domain/game";
 import { MOVE_NAMES, MOVE_PREFIXES } from "../config/moveNames";
@@ -10,11 +10,14 @@ function generateMoveName(moves: Move[]) {
     (name) => !taken.has(normalizeName(name)),
   );
 
-  if (available.length) return available[randomIndex(available.length)];
+  if (available.length)
+    return available[integer(0, available.length - 1)(browserCrypto)];
 
-  let name: string = MOVE_NAMES[randomIndex(MOVE_NAMES.length)];
+  let name: string =
+    MOVE_NAMES[integer(0, MOVE_NAMES.length - 1)(browserCrypto)];
   do {
-    const prefix = MOVE_PREFIXES[randomIndex(MOVE_PREFIXES.length)];
+    const prefix =
+      MOVE_PREFIXES[integer(0, MOVE_PREFIXES.length - 1)(browserCrypto)];
     name = `${prefix} ${name}`;
   } while (taken.has(normalizeName(name)));
 

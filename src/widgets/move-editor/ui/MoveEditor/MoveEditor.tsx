@@ -70,17 +70,25 @@ export function MoveEditor({ initialMoves, onSave }: MoveEditorProps) {
     setSaved(true);
   }
 
+  function addNewMove() {
+    updateDraft(addMove(draft));
+  }
+
+  function resetMoves() {
+    updateDraft(DEFAULT_MOVES);
+  }
+
   return (
     <>
       <Paragraph>{t("order", { n: Math.floor(draft.length / 2) })}</Paragraph>
       {displayMoves.map((move, index) => (
         <MoveRow
-          key={move.id}
           move={move}
           index={index}
+          key={move.id}
+          onMove={moveTo}
           total={draft.length}
           onRename={renameMove}
-          onMove={moveTo}
           onRemove={removeMove}
         />
       ))}
@@ -90,10 +98,8 @@ export function MoveEditor({ initialMoves, onSave }: MoveEditorProps) {
         </Paragraph>
       )}
       <div className={styles.actions}>
-        <Button onClick={() => updateDraft(addMove(draft))}>
-          + {t("add")}
-        </Button>
-        <Button onClick={() => updateDraft(DEFAULT_MOVES)}>{t("reset")}</Button>
+        <Button onClick={addNewMove}>+ {t("add")}</Button>
+        <Button onClick={resetMoves}>{t("reset")}</Button>
         <Button variant="primary" disabled={!canSave} onClick={saveChanges}>
           {t("save")}
         </Button>

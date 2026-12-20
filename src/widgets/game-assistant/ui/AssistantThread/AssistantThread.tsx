@@ -25,16 +25,16 @@ export default function AssistantThread() {
   const { t } = useTranslation();
 
   const moves = useMoves();
-  const names = useLocalizedMoves(moves);
-  const runtime = useChatConnection(names);
+  const localizedMoves = useLocalizedMoves(moves);
+  const runtime = useChatConnection(localizedMoves);
   const prompts = useMemo(
     () =>
       [
-        t("chat.beats", { move: names[0].name }),
+        t("chat.beats", { move: localizedMoves[0].name }),
         t("chat.strategy"),
         t("chat.verify"),
       ].filter((prompt) => prompt.length <= MAX_QUESTION_LENGTH),
-    [names, t],
+    [localizedMoves, t],
   );
 
   return (

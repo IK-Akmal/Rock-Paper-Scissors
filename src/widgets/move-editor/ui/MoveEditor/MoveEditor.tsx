@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
@@ -23,17 +23,23 @@ import styles from "./MoveEditor.module.css";
 
 export function MoveEditor({ initialMoves, onSave }: MoveEditorProps) {
   const { t } = useTranslation();
+
   const [draft, setDraft] = useState(initialMoves);
   const [saved, setSaved] = useState(false);
+
   const displayMoves = useLocalizedMoves(draft);
-  const savedMoves = useLocalizedMoves(initialMoves);
-  const hasChanges =
-    displayMoves.length !== savedMoves.length ||
-    displayMoves.some(
-      (move, index) =>
-        move.id !== savedMoves[index].id ||
-        move.name.trim() !== savedMoves[index].name,
-    );
+
+  const hasChanges = useMemo(
+    () =>
+      draft.length !== initialMoves.length ||
+      draft.some(
+        (move, index) =>
+          move.id !== initialMoves[index].id ||
+          move.name.trim() !== initialMoves[index].name,
+      ),
+    [draft, initialMoves],
+  );
+
   const isValid =
     validateMoves(draft.map((move) => move.name)) &&
     validateMoves(displayMoves.map((move) => move.name));

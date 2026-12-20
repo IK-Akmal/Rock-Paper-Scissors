@@ -18,11 +18,11 @@ export function useChatConnection(moves: Move[]) {
         };
       }
 
-      const movesName = moves.map((move) => move.name);
+      const moveNames = moves.map((move) => move.name);
 
       try {
         const { answer } = await sendMessage(
-          { question, moves: movesName },
+          { question, moves: moveNames },
           abortSignal,
         );
         return { content: [{ type: "text", text: answer }] };

@@ -47,7 +47,7 @@
     "copyError": "Clipboard unavailable. Select the text and copy it manually.",
     "howToVerify": "How to verify independently",
     "saveHash": "Save the HMAC before choosing a move.",
-    "calculator": "After playing, select HMAC-SHA256 in a calculator. Enter the key exactly as shown, including any trailing =. Use UTF-8 text for both inputs. Do not decode the key as Base64.",
+    "calculator": "After the round, select HMAC-SHA256 in the calculator. Paste all 64 characters of the key exactly as shown. Select UTF-8 text for both the key and the message. Leave Hex input off.",
     "originalName": "Use this exact move name as the message, without quotes or extra spaces. The displayed translation may differ.",
     "compareHash": "Compare the hexadecimal result with the HMAC you saved before playing. They should match."
   },

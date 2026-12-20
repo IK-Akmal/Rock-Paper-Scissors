@@ -29,7 +29,7 @@ Before you pick a card, the computer chooses a move, generates a fresh key and d
 To check independently with an HMAC-SHA256 calculator, follow these steps.
 
 1. Copy the HMAC **before** choosing a card.
-2. Play a move and copy the revealed key. Use the entire key as UTF-8 text, including any trailing `=`. Do not Base64-decode it.
+2. Play a move and copy all 64 characters of the revealed key. Paste them into the calculator as UTF-8 text. Keep Hex input disabled for the key.
 3. Open **How to verify independently** and use the exact move name shown there as the UTF-8 message. It may differ from the translated card label.
 4. Compare the calculator's hexadecimal result with the HMAC from step 1.
 

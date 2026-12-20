@@ -47,7 +47,7 @@
     "copyError": "Nusxalash imkonsiz. Matnni belgilang va qo‘lda nusxalang.",
     "howToVerify": "Mustaqil tekshirish usuli",
     "saveHash": "Yurishni tanlashdan oldin HMACni saqlang.",
-    "calculator": "Raunddan keyin kalkulyatorda HMAC-SHA256 ni tanlang. Kalitni to‘liq kiriting, oxirida = belgisi bo‘lsa, uni ham kiriting. Kalit va xabar uchun UTF-8 matn formatini tanlang. Kalitni Base64 dan dekodlamang.",
+    "calculator": "Raunddan so‘ng kalkulyatorda HMAC-SHA256 ni tanlang. Kalitning barcha 64 ta belgisini o‘zgartirmasdan nusxalab kiriting. Kalit va xabar uchun UTF-8 matn formatini tanlang. Hex kiritish rejimini yoqmang.",
     "originalName": "Xabar sifatida yurishning quyidagi asl nomini qo‘shtirnoq va ortiqcha bo‘shliqlarsiz kiriting. Kartadagi tarjima farq qilishi mumkin.",
     "compareHash": "O‘n oltilik formatdagi natijani yurishdan oldin saqlangan HMAC bilan solishtiring. Ular mos kelishi kerak."
   },

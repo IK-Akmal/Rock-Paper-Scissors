@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
+import { MAX_QUESTION_LENGTH } from "../domain/chat.js";
 import { validateMoves } from "../domain/game/index.js";
 
 import { buildGameRules } from "./_buildGameRules.js";
@@ -18,7 +19,7 @@ export default async function chat(req: VercelRequest, res: VercelResponse) {
   if (
     typeof question !== "string" ||
     !question.trim() ||
-    question.length > 500
+    question.length > MAX_QUESTION_LENGTH
   ) {
     return res.status(400).json({ error: "Invalid question" });
   }

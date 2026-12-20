@@ -10,8 +10,6 @@ export function GamePage() {
 
   const [roundNumber, setRoundNumber] = useState(1);
 
-  console.log({ displayMoves });
-
   const onReplay = useCallback(() => {
     setRoundNumber((prev) => prev + 1);
   }, []);

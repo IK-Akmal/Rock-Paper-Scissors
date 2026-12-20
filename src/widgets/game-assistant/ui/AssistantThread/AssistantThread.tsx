@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 
 import { useLocalizedMoves, useMoves } from "@/entities/move";
 
+import { MAX_QUESTION_LENGTH } from "@/shared/config/app";
 import { Paragraph } from "@/shared/ui/Paragraph";
 
 import { useChatConnection } from "../../model/useChatConnection";
@@ -31,7 +32,7 @@ export default function AssistantThread() {
         t("chat.beats", { move: names[0] }),
         t("chat.strategy"),
         t("chat.verify"),
-      ].filter((prompt) => prompt.length <= 500),
+      ].filter((prompt) => prompt.length <= MAX_QUESTION_LENGTH),
     [names, t],
   );
 

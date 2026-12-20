@@ -2,7 +2,7 @@ import { ComposerPrimitive } from "@assistant-ui/react";
 import { ArrowUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { MAX_QUESTION_LENGTH } from "@/shared/config/app";
+import { MAX_QUESTION_LENGTH } from "@/shared/config";
 import { Icon } from "@/shared/ui/Icon";
 
 import styles from "./ChatComposer.module.css";

@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 
 import { useLocalizedMoves, useMoves } from "@/entities/move";
 
-import { MAX_QUESTION_LENGTH } from "@/shared/config/app";
+import { MAX_QUESTION_LENGTH } from "@/shared/config";
 import { Paragraph } from "@/shared/ui/Paragraph";
 
 import { useChatConnection } from "../../model/useChatConnection";
